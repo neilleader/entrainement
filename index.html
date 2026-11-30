@@ -338,6 +338,7 @@ function cardClick(e) {
 const contentEl = document.getElementById('content');
 contentEl.addEventListener('click', cardClick);
 contentEl.addEventListener('keydown', e => {
+  if (!e.target.matches('.card[data-id]')) return;   // ne touche pas aux champs de saisie
   if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cardClick(e); }
 });
 
