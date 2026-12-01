@@ -485,7 +485,7 @@ document.getElementById('nav').addEventListener('click', e => {
 });
 
 
-const BIN_ID = "69bbb558c3097a1dd53bc37b";
+const BIN_ID = "6b0eccf59ae09061bb8ef845";
 const API_KEY = "$2a$10$ZL6gJ9Al7JzcquZOqKWpr.HMCZuy8DHvAGQs614CinXvOBlvarsPW";
 const DB_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
 
@@ -498,8 +498,9 @@ async function loadUsers() {
     else { users = rec.users || []; cards = rec.cards || []; }
     dbLoaded = true;
   } catch (e) {
-    users = [{ user: "admin", pass: "1234", role: "Directeur" }];
-  }
+    users = [];   // plus de compte « de secours » dans le code
+    alert("Base de données injoignable. Rechargez la page.");
+}
   checkAutoLogin();
 }
 loadUsers();
@@ -696,7 +697,7 @@ function renderUserList() {
   const rows = users.map((u, i) => {
     if (!u.user.toLowerCase().includes(q)) return '';
     const cls = u.classes || CLASS_IDS;
-    const locked = u.user === 'admin' || (me && u.user === me.user);
+    const locked = u === me;   // on ne peut pas supprimer son propre compte
     return `<div class="user-row">
       <div class="initial" aria-hidden="true">${esc(u.user.charAt(0))}</div>
       <div class="user-name"><b>${esc(u.user)}</b><span>${esc(u.role)}</span></div>
