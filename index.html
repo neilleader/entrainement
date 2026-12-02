@@ -192,11 +192,61 @@ section.content{flex:1;overflow-y:auto;padding:28px 24px 56px}
   .list-head .field{flex-basis:100%}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  /* ===== Outils d'interface ===== */
+.tools{display:flex;gap:8px}
+.theme-float{position:fixed;top:14px;right:14px;z-index:101}
+#main-view{min-width:0}
+
+/* Menu à gauche (écrans larges uniquement) */
+@media(min-width:861px){
+  body.layout-left{flex-direction:row}
+  body.layout-left #topbar{width:240px;flex-shrink:0;display:flex;flex-direction:column;align-items:stretch;gap:18px;padding:18px 14px;border-bottom:0;border-right:1px solid var(--line);overflow-y:auto}
+  body.layout-left .brand{justify-content:center;flex-direction:column;gap:8px;text-align:center}
+  body.layout-left .brand .logo{width:84px}
+  body.layout-left nav{flex-direction:column;justify-content:flex-start;overflow:visible;flex:1;padding:0}
+  body.layout-left .nav-item{width:100%}
+  body.layout-left .profile{flex-direction:column;align-items:stretch;justify-self:auto;gap:10px}
+  body.layout-left .who{text-align:center}
+  body.layout-left #user-display,body.layout-left #role-display{max-width:none}
+  body.layout-left #live-clock{text-align:center}
+  body.layout-left .tools{justify-content:center}
+  body.layout-left .profile>.ghost{width:100%}
+}
+
+/* ===== Mode sombre ===== */
+html[data-theme=dark]{
+  color-scheme:dark;
+  --mist:#0a1620; --line:#25394a; --ink:#e8f0f5; --muted:#9bb0be;
+  --surface:#10232f; --navy:#1b4f73; --navy-2:#256391;
+}
+html[data-theme=dark] #login-screen,
+html[data-theme=dark] #topbar,
+html[data-theme=dark] .card,
+html[data-theme=dark] .panel,
+html[data-theme=dark] .ghost,
+html[data-theme=dark] .small-btn,
+html[data-theme=dark] .del,
+html[data-theme=dark] .sub-nav button,
+html[data-theme=dark] .choice>span{background:var(--surface)}
+html[data-theme=dark] .field{background:var(--mist)}
+html[data-theme=dark] .choice input:checked+span,
+html[data-theme=dark] .sub-nav button.active{background:var(--navy)}
+html[data-theme=dark] .brand span,
+html[data-theme=dark] .link-btn,
+html[data-theme=dark] .card .ico,
+html[data-theme=dark] .initial{color:var(--ink)}
+html[data-theme=dark] #c-status:not(.error){color:var(--ink)}
+html[data-theme=dark] .tag{background:#3a1519;color:#ff9aa0}
+html[data-theme=dark] .delete-user:hover{background:#3a1519}
+html[data-theme=dark] .empty{border-color:var(--line)}
+html[data-theme=dark] .nav-item:hover{background:var(--mist)}
+html[data-theme=dark] .nav-item.active{background:var(--navy);color:#fff}
 </style>
 </head>
 <body>
 
 <div id="login-screen">
+  <button type="button" class="ghost theme-float theme-btn" onclick="toggleTheme()" aria-label="Mode clair / sombre" title="Mode clair / sombre"><i class="fas fa-moon"></i></button>
   <div class="login-brand">
     <div class="logo" role="img" aria-label="Logo Assomption Lübeck, 1882"></div>
     <div>
@@ -234,6 +284,10 @@ section.content{flex:1;overflow-y:auto;padding:28px 24px 56px}
   <div class="profile">
     <p id="live-clock">00:00:00</p>
     <div class="who"><p id="user-display">Utilisateur</p><p id="role-display">Rôle</p></div>
+    <div class="tools">
+  <button type="button" class="ghost" id="btn-layout" onclick="toggleLayout()" aria-label="Menu à gauche ou en haut" title="Menu à gauche / en haut"><i class="fas fa-table-columns"></i></button>
+  <button type="button" class="ghost theme-btn" onclick="toggleTheme()" aria-label="Mode clair / sombre" title="Mode clair / sombre"><i class="fas fa-moon"></i></button>
+</div>
     <button class="ghost" onclick="logout()" aria-label="Déconnexion" title="Déconnexion"><i class="fas fa-right-from-bracket"></i></button>
   </div>
 </header>
@@ -251,6 +305,21 @@ section.content{flex:1;overflow-y:auto;padding:28px 24px 56px}
 
 <script>
 
+
+const prefs = {
+  theme: localStorage.getItem('ui_theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
+  layout: localStorage.getItem('ui_layout') || 'top'
+};
+function applyPrefs() {
+  document.documentElement.dataset.theme = prefs.theme;
+  document.body.classList.toggle('layout-left', prefs.layout === 'left');
+  document.querySelectorAll('.theme-btn i').forEach(i => i.className = 'fas ' + (prefs.theme === 'dark' ? 'fa-sun' : 'fa-moon'));
+  try { localStorage.setItem('ui_theme', prefs.theme); localStorage.setItem('ui_layout', prefs.layout); } catch (e) {}
+}
+function toggleTheme()  { prefs.theme  = prefs.theme  === 'dark' ? 'light' : 'dark'; applyPrefs(); }
+function toggleLayout() { prefs.layout = prefs.layout === 'left' ? 'top'   : 'left'; applyPrefs(); }
+applyPrefs();
+  
 const CLOUD_NAME    = "hywsqiya"; 
 const UPLOAD_PRESET = "Assomption lubck"; 
 const MAX_VIDEO_MB  = 11240; 
@@ -543,7 +612,12 @@ function showApp(f) {
   else document.getElementById('content').innerHTML = '<p class="empty">Aucune classe ne vous est accessible. Contactez la direction.</p>';
 }
 
-function logout() { localStorage.clear(); localStorage.setItem('manual_logout', 'true'); location.reload(); }
+function logout() {
+  localStorage.removeItem('doj_user');
+  localStorage.removeItem('doj_pass');
+  localStorage.setItem('manual_logout', 'true');
+  location.reload();
+}
 
 
 function toggleType() {
