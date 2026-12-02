@@ -25,7 +25,6 @@ a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .logo{display:block;aspect-ratio:400/364;background:var(--logo) center/contain no-repeat;flex-shrink:0}
 
-/* Connexion */
 #login-screen{position:fixed;inset:0;z-index:100;display:flex;background:var(--white)}
 .login-brand{position:relative;flex:1.15;background:var(--navy);color:var(--white);padding:40px 56px 150px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:32px;overflow:auto}
 .login-brand::after{content:"";position:absolute;left:0;right:0;bottom:44px;height:84px;background:var(--waves) repeat-x;pointer-events:none}
@@ -40,7 +39,6 @@ a{color:inherit;text-decoration:none}
 .login-box .sub{color:var(--muted);margin:0 0 20px;text-align:center}
 #login-error{text-align:center}
 
-/* Formulaires */
 label{display:block;font-weight:600;font-size:.92rem;margin:16px 0 6px}
 .field{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);font:inherit;transition:border-color .15s,box-shadow .15s}
 .field:focus{outline:0;border-color:var(--navy);box-shadow:0 0 0 4px rgba(0,40,63,.12)}
@@ -51,7 +49,6 @@ input[type=file]::file-selector-button{margin-right:12px;padding:8px 14px;border
 .btn:disabled{opacity:.6;cursor:wait}
 #login-error{color:var(--red-dark);font-weight:600;font-size:.92rem;margin:12px 0 0}
 
-/* Barre du haut : logo à gauche, classes au centre, compte à droite */
 #topbar{flex-shrink:0;background:var(--white);border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"brand nav profile";align-items:center;gap:0 20px;padding:10px 24px}
 .brand{grid-area:brand;display:flex;align-items:center;gap:12px;min-width:0}
 .brand .logo{width:60px}
@@ -71,7 +68,6 @@ nav{grid-area:nav;display:flex;justify-content:safe center;gap:6px;overflow-x:au
 .ghost{width:40px;height:40px;flex-shrink:0;border-radius:10px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);cursor:pointer}
 .ghost:hover{border-color:var(--red);color:var(--red-dark)}
 
-/* Zone principale, centrée */
 #main-view{flex:1;min-height:0;display:flex;flex-direction:column}
 section.content{flex:1;overflow-y:auto;padding:28px 24px 56px}
 .tab-content{display:none;max-width:1140px;margin:0 auto}
@@ -82,8 +78,7 @@ section.content{flex:1;overflow-y:auto;padding:28px 24px 56px}
 .hero p{margin:8px 0 0;color:#b9cedc;font-size:1.05rem}
 .hero .pennant{order:-1;margin:0 0 12px;width:58px;height:78px;display:grid;place-items:center;padding-bottom:12px;background:var(--red);font-family:var(--display);font-weight:700;font-size:1.9rem;clip-path:polygon(0 0,100% 0,100% 74%,50% 100%,0 74%)}
 .empty{max-width:640px;margin:0 auto;padding:48px 24px;border:2px dashed #bccdd7;border-radius:16px;text-align:center;color:var(--muted);font-size:1.05rem}
-
-/* Cases */
+  
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),350px));justify-content:center;gap:22px}
 .cardwrap{position:relative;display:flex}
 .card{flex:1;display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
@@ -100,7 +95,6 @@ section.content{flex:1;overflow-y:auto;padding:28px 24px 56px}
 .del{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:9px;background:var(--white);color:var(--muted);box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:pointer}
 .del:hover{color:var(--white);background:var(--red)}
 
-/* Lecteur vidéo */
 #player{width:min(960px,94vw);padding:0;border:0;border-radius:16px;background:var(--navy);color:var(--white);overflow:hidden}
 #player::backdrop{background:rgba(0,16,26,.82)}
 .player-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px}
@@ -113,7 +107,6 @@ section.content{flex:1;overflow-y:auto;padding:28px 24px 56px}
 #player-error{margin:0;padding:14px 18px}
 #player-error a{text-decoration:underline;font-weight:700}
 
-/* Administration */
 .sub-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .sub-nav button{padding:10px 20px;border:1.5px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
 .sub-nav button:hover{border-color:var(--navy)}
@@ -130,7 +123,7 @@ section.content{flex:1;overflow-y:auto;padding:28px 24px 56px}
 #c-progress{width:100%;height:12px;margin-top:18px;accent-color:var(--red)}
 #c-status{margin:10px 0 0;font-weight:600;font-size:.95rem;color:var(--navy)}
 #c-status.error{color:var(--red-dark)}
-/* Accès : création de compte */
+
 .access{max-width:760px;margin:0 auto}
 .panel fieldset{border:0;margin:22px 0 0;padding:0;min-width:0}
 .panel legend{padding:0;margin-bottom:8px;font-weight:600;font-size:.92rem}
@@ -157,7 +150,6 @@ section.content{flex:1;overflow-y:auto;padding:28px 24px 56px}
 #access-status.error{color:var(--red-dark)}
 #access-status+.btn{margin-top:6px}
 
-/* Accès : liste des comptes */
 .list-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:8px}
 .list-head .field{width:auto;flex:0 1 260px;padding:9px 12px}
 #user-list{max-height:480px;overflow-y:auto}
@@ -174,7 +166,7 @@ section.content{flex:1;overflow-y:auto;padding:28px 24px 56px}
 .delete-user:disabled{visibility:hidden}
 .no-user{margin:0;padding:20px 0;text-align:center;color:var(--muted)}
 
-/* pas assez de place : les classes passent sur une 2e ligne */
+
 @media(max-width:1180px){
   #topbar{grid-template-columns:1fr auto;grid-template-areas:"brand profile" "nav nav";row-gap:8px}
 }
@@ -305,7 +297,6 @@ function embedUrl(url) {
   return '';
 }
 
-// Dropbox : transforme le lien de partage en lien direct lisible
 function directUrl(url) {
   if (/dropbox\.com/.test(url)) {
     return url.replace(/[?&]dl=0/, '').replace('www.dropbox.com', 'dl.dropboxusercontent.com') + (url.includes('?') ? '&' : '?') + 'raw=1';
@@ -353,7 +344,7 @@ function openVideo(c) {
     return;
   }
   const emb = embedUrl(c.url);
-  frame.src = emb || c.url;          // dernier recours : on tente d'afficher la page telle quelle
+  frame.src = emb || c.url;          
   frame.classList.remove('hidden');
   player.showModal();
 }
@@ -370,7 +361,7 @@ contentEl.addEventListener('click', e => {
   if (el) openPane(el.dataset.pane);
 });
 contentEl.addEventListener('keydown', e => {
-  if (!e.target.matches('.card[data-id]')) return;   // ne touche pas aux champs de saisie
+  if (!e.target.matches('.card[data-id]')) return;   
   if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cardClick(e); }
 });
 
@@ -439,7 +430,6 @@ function accessPanelHtml() {
   </div>`;
 }
 
-// sous-menu de l'administration
 let adminPane = null;
 function adminHtml(grid) {
   const panes = [];
@@ -494,11 +484,11 @@ async function loadUsers() {
     const res = await fetch(`${DB_URL}/latest`, { headers: { "X-Master-Key": API_KEY } });
     if (!res.ok) throw new Error("Erreur " + res.status);
     const rec = (await res.json()).record;
-    if (Array.isArray(rec)) { users = rec; cards = []; }           // ancien format : simple liste d'utilisateurs
+    if (Array.isArray(rec)) { users = rec; cards = []; }          
     else { users = rec.users || []; cards = rec.cards || []; }
     dbLoaded = true;
   } catch (e) {
-    users = [];   // plus de compte « de secours » dans le code
+    users = [];   
     alert("Base de données injoignable. Rechargez la page.");
 }
   checkAutoLogin();
@@ -679,7 +669,6 @@ function showPassword(show) {
   document.getElementById('show-pass').innerText = show ? 'Cacher' : 'Voir';
 }
 function generatePassword() {
-  // sans les caractères qui se ressemblent (0/O, 1/l/I)
   const chars = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   const random = crypto.getRandomValues(new Uint32Array(10));
   document.getElementById('new-pass').value = [...random].map(n => chars[n % chars.length]).join('');
@@ -697,7 +686,7 @@ function renderUserList() {
   const rows = users.map((u, i) => {
     if (!u.user.toLowerCase().includes(q)) return '';
     const cls = u.classes || CLASS_IDS;
-    const locked = u === me;   // on ne peut pas supprimer son propre compte
+    const locked = u === me;   
     return `<div class="user-row">
       <div class="initial" aria-hidden="true">${esc(u.user.charAt(0))}</div>
       <div class="user-name"><b>${esc(u.user)}</b><span>${esc(u.role)}</span></div>
