@@ -251,9 +251,9 @@ html[data-theme=dark] .nav-item.active{background:var(--navy);color:#fff}
     <div class="logo" role="img" aria-label="Logo Assomption Lübeck, 1882"></div>
     <div>
       <h1>Assomption Lübeck</h1>
-      <p>Espace Études : vidéos, parcours et ressources de l'enseignement supérieur.</p>
+      <p>Espace Études Supérieurs : vidéos, parcours et ressources de l'enseignement supérieur.</p>
     </div>
-    <small>Accès réservé au personnel autorisé</small>
+    <small>Accès réservé aux éleves de Première</small>
   </div>
   <div class="login-form">
     <div class="login-box">
@@ -275,10 +275,10 @@ html[data-theme=dark] .nav-item.active{background:var(--navy);color:#fff}
     <span>Espace Études</span>
   </div>
   <nav id="nav">
-    <button type="button" class="nav-item" data-tab="lexique"><i class="crest" aria-hidden="true">A</i><span>Première A</span></button>
-    <button type="button" class="nav-item" data-tab="assistant"><i class="crest" aria-hidden="true">B</i><span>Première B</span></button>
-    <button type="button" class="nav-item" data-tab="procureur"><i class="crest" aria-hidden="true">C</i><span>Première C</span></button>
-    <button type="button" class="nav-item" data-tab="juge"><i class="crest" aria-hidden="true">D</i><span>Première D</span></button>
+    <button type="button" class="nav-item" data-tab="classe1"><i class="crest" aria-hidden="true">A</i><span>Première A</span></button>
+    <button type="button" class="nav-item" data-tab="classe2"><i class="crest" aria-hidden="true">B</i><span>Première B</span></button>
+    <button type="button" class="nav-item" data-tab="classe3"><i class="crest" aria-hidden="true">C</i><span>Première C</span></button>
+    <button type="button" class="nav-item" data-tab="classe4"><i class="crest" aria-hidden="true">D</i><span>Première D</span></button>
     <button type="button" class="nav-item hidden" data-tab="etat-major"><i class="crest" aria-hidden="true"><i class="fas fa-gear"></i></i><span>Administration</span></button>
   </nav>
   <div class="profile">
@@ -332,13 +332,13 @@ const ACCESS_MANAGER_ROLES = ["Directeur","Conseillère Principale d'Éducation"
 
 
 const TABS = {
-  "lexique":   {title:"Première A", intro:"Première A ARISTOTE"},
-  "assistant": {title:"Première B", intro:"Première B SEDAR SENGHOR"},
-  "procureur": {title:"Première C", intro:"Première C "},
-  "juge":      {title:"Première D", intro:"Première D "},
+  "classe1":   {title:"Première A", intro:"Première A ARISTOTE"},
+  "classe2": {title:"Première B", intro:"Première B SEDAR SENGHOR"},
+  "classe3": {title:"Première C", intro:"Première C "},
+  "classe4":      {title:"Première D", intro:"Première D "},
   "etat-major":{title:"Administration", intro:"Gestion des accès et des cases du site.", dir:true}
 };
-const CLASS_IDS = ["lexique","assistant","procureur","juge"];
+const CLASS_IDS = ["classe1","classe2","classe3","classe4"];
 const TYPES = { lien:["fa-link",""], video:["fa-film","Dossier vidéo"] };
 
 
@@ -555,6 +555,10 @@ async function loadUsers() {
     const rec = (await res.json()).record;
     if (Array.isArray(rec)) { users = rec; cards = []; }          
     else { users = rec.users || []; cards = rec.cards || []; }
+    const RENAME = { lexique:'classe1', assistant:'classe2', procureur:'classe3', juge:'classe4' };
+const fix = id => RENAME[id] || id;
+cards.forEach(c => c.tab = fix(c.tab));
+users.forEach(u => { if (u.classes) u.classes = u.classes.map(fix); });
     dbLoaded = true;
   } catch (e) {
     users = [];   
