@@ -518,11 +518,14 @@ function accessPanelHtml() {
     </div>
     <div class="panel">
       <div class="list-head">
-        <h3>Comptes existants (<span id="user-count">0</span>)</h3>
-        <input type="search" id="user-search" class="field" placeholder="Rechercher un compte" aria-label="Rechercher un compte" oninput="renderUserList()">
-      </div>
-      <div id="user-list"></div>
-    </div>
+  <h3>Comptes existants (<span id="user-count">0</span>)</h3>
+  <input type="search" id="user-search" class="field" placeholder="Rechercher un compte" aria-label="Rechercher un compte" oninput="renderUserList()">
+</div>
+<div class="print-actions">
+  <button type="button" class="small-btn" onclick="printAccess('both')"><i class="fas fa-print"></i> Registre + fiches</button>
+  <button type="button" class="small-btn" onclick="printAccess('slips')">Fiches à découper</button>
+  <button type="button" class="small-btn" onclick="printAccess('registre')">Registre seul</button>
+</div>
   </div>`;
 }
 
@@ -816,6 +819,79 @@ async function toggleClass(i, id, on) {
   users[i].classes = CLASS_IDS.filter(x => set.has(x));
   await syncDB();
 }
+
+function printAccess(mode) {
+  const q = (document.getElementById('user-search')?.value || '').trim().toLowerCase();
+  const list = users.filter(u => u.user.toLowerCase().includes(q));
+  if (!list.length) return setAccessStatus("Aucun compte à imprimer.", true);
+
+  const url  = location.href.split('#')[0];
+  const logo = getComputedStyle(document.documentElement).getPropertyValue('--logo');
+  const date = new Date().toLocaleDateString('fr-FR');
+  const classesOf = u => (u.classes || CLASS_IDS).map(id => TABS[id].title).join(', ') || '—';
+
+  const registre = `
+    <section class="registre">
+      <h1>Registre des accès – Espace Études</h1>
+      <p class="meta">Document confidentiel – édité le ${date} – ${list.length} compte(s)</p>
+      <table>
+        <thead><tr><th>Identifiant</th><th>Mot de passe</th><th>Rôle</th><th>Classes</th></tr></thead>
+        <tbody>${list.map(u => `<tr><td>${esc(u.user)}</td><td class="mono">${esc(u.pass)}</td><td>${esc(u.role)}</td><td>${esc(classesOf(u))}</td></tr>`).join('')}</tbody>
+      </table>
+    </section>`;
+
+  const slips = `
+    <section class="slips">
+      ${list.map(u => `
+        <article class="slip">
+          <div class="head"><div class="logo"></div><b>Assomption Lübeck<br>Espace Études</b></div>
+          <p>Bonjour, bienvenue sur l'Espace Études de l'Assomption Lübeck ! Voici vos accès personnels :</p>
+          <div class="ids">
+            <div><small>Identifiant</small><span class="mono">${esc(u.user)}</span></div>
+            <div><small>Mot de passe</small><span class="mono">${esc(u.pass)}</span></div>
+          </div>
+          <p class="site">Site : ${esc(url)}</p>
+          <p class="note">Ne communiquez jamais ces informations.</p>
+        </article>`).join('')}
+    </section>`;
+
+  const body = mode === 'registre' ? registre : mode === 'slips' ? slips : registre + slips;
+
+  const w = window.open('', '_blank');
+  if (!w) return setAccessStatus("Autorisez les fenêtres pop-up pour imprimer.", true);
+  w.document.write(`<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
+<title>Accès Espace Études</title>
+.picks .choice input:checked+span{background:var(--c);border-color:var(--c);color:#fff}
+
+.print-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.print-actions .small-btn{height:38px}
+</style>
+<style>
+  @page{size:A4;margin:12mm}
+  *{box-sizing:border-box}
+  body{font:13px/1.45 Arial,sans-serif;color:#111;margin:0}
+  .mono{font-family:Consolas,monospace;font-weight:700;font-size:1.05em}
+  h1{font-size:20px;margin:0 0 4px}
+  .meta{color:#555;margin:0 0 14px}
+  table{width:100%;border-collapse:collapse}
+  th,td{border:1px solid #999;padding:6px 8px;text-align:left}
+  th{background:#eee}
+  tr{break-inside:avoid}
+  .registre{break-after:page}
+  .slips{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .slip{break-inside:avoid;border:1px dashed #666;padding:12px 14px;height:68mm;display:flex;flex-direction:column;gap:6px}
+  .head{display:flex;align-items:center;gap:10px}
+  .logo{width:38px;aspect-ratio:400/364;background:${logo} center/contain no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .slip p{margin:0}
+  .ids{display:grid;gap:4px;border:1px solid #bbb;border-radius:4px;padding:6px 8px;background:#f6f6f6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ids small{display:block;color:#666;font-size:10px}
+  .site{font-size:10px;color:#444;word-break:break-all}
+  .note{font-size:10px;color:#a00;margin-top:auto!important}
+</style></head><body>${body}</body></html>`);
+  w.document.close();
+  setTimeout(() => { w.focus(); w.print(); }, 400);
+}
+  
 async function createUser() {
   if (!can(ACCESS_MANAGER_ROLES)) return;
   const u = document.getElementById('new-user').value.trim();
