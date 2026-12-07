@@ -871,7 +871,8 @@ function printAccess(mode) {
 
   const w = window.open('', '_blank');
   if (!w) return setAccessStatus("Autorisez les fenêtres pop-up pour imprimer.", true);
-  <title>Accès Espace Études</title>
+  w.document.write(`<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
+<title>Accès Espace Études</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   @page{size:A4;margin:12mm}
