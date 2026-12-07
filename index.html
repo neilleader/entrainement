@@ -265,6 +265,8 @@ section.content{padding:24px 28px 56px}
 .picks.chips{display:flex;flex-wrap:wrap;gap:8px}
 .picks.chips .choice>span{padding:9px 16px;border-radius:99px;font-weight:600;font-size:.9rem}
 .picks .choice input:checked+span{background:var(--c);border-color:var(--c);color:#fff}
+.print-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.print-actions .small-btn{height:38px}
 </style>
 </head>
 <body>
@@ -516,16 +518,18 @@ function accessPanelHtml() {
       <p id="access-status" role="status"></p>
       <button type="button" class="btn" id="u-add" onclick="createUser()">Créer l'accès</button>
     </div>
-    <div class="panel">
+        <div class="panel">
       <div class="list-head">
-  <h3>Comptes existants (<span id="user-count">0</span>)</h3>
-  <input type="search" id="user-search" class="field" placeholder="Rechercher un compte" aria-label="Rechercher un compte" oninput="renderUserList()">
-</div>
-<div class="print-actions">
-  <button type="button" class="small-btn" onclick="printAccess('both')"><i class="fas fa-print"></i> Registre + fiches</button>
-  <button type="button" class="small-btn" onclick="printAccess('slips')">Fiches à découper</button>
-  <button type="button" class="small-btn" onclick="printAccess('registre')">Registre seul</button>
-</div>
+        <h3>Comptes existants (<span id="user-count">0</span>)</h3>
+        <input type="search" id="user-search" class="field" placeholder="Rechercher un compte" aria-label="Rechercher un compte" oninput="renderUserList()">
+      </div>
+      <div class="print-actions">
+        <button type="button" class="small-btn" onclick="printAccess('both')"><i class="fas fa-print"></i> Registre + fiches</button>
+        <button type="button" class="small-btn" onclick="printAccess('slips')">Fiches à découper</button>
+        <button type="button" class="small-btn" onclick="printAccess('registre')">Registre seul</button>
+      </div>
+      <div id="user-list"></div>
+    </div>
   </div>`;
 }
 
@@ -861,11 +865,6 @@ function printAccess(mode) {
   if (!w) return setAccessStatus("Autorisez les fenêtres pop-up pour imprimer.", true);
   w.document.write(`<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
 <title>Accès Espace Études</title>
-.picks .choice input:checked+span{background:var(--c);border-color:var(--c);color:#fff}
-
-.print-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
-.print-actions .small-btn{height:38px}
-</style>
 <style>
   @page{size:A4;margin:12mm}
   *{box-sizing:border-box}
